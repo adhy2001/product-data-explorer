@@ -1,0 +1,51 @@
+// 1. THIS WAS MISSING: The Generator and Datasource blocks
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 2. Your Product Model (Updated with 'details')
+model Product {
+  id          String   @id @default(uuid())
+  source_id   String   @unique
+  source_url  String
+  title       String
+  price       Float
+  image_url   String?
+  
+  categoryId  String?
+  category    Category? @relation(fields: [categoryId], references: [id])
+
+  // Relation to the new details table
+  details     ProductDetail? 
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  last_scraped_at DateTime @default(now()) 
+}
+
+// 3. The New ProductDetail Model
+model ProductDetail {
+  id          String   @id @default(uuid())
+  productId   String   @unique
+  product     Product  @relation(fields: [productId], references: [id])
+  
+  description String? 
+  author      String?
+  isbn        String?
+  publisher   String?
+  binding     String?  
+}
+
+// 4. The Category Model
+model Category {
+  id      String    @id @default(uuid())
+  title   String
+  slug    String    @unique
+  url     String    @unique
+  products Product[]
+}

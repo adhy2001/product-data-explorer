@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: wob_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: wob_explorer
+    ports:
+      - "5435:5432"   
+      
+    volumes:
+      - postgres_data_new:/var/lib/postgresql/data
+
+  redis:
+    image: redis:alpine
+    container_name: wob_queue
+    ports:
+      - "6379:6379"
+
+volumes:
+  postgres_data_new:
