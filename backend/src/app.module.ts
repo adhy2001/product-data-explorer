@@ -5,9 +5,12 @@ import { ProductsModule } from './products/products.module'; // <--- Check this 
 
 @Module({
   imports: [
-    BullModule.forRoot({
-      connection: { host: 'localhost', port: 6379 },
-    }),
+  BullModule.forRoot({
+  // If REDIS_URL exists (Cloud), use it. Otherwise use localhost (Local).
+  connection: process.env.REDIS_URL 
+    ? { url: process.env.REDIS_URL } 
+    : { host: process.env.REDIS_HOST || 'localhost', port: 6379 },
+}),
     ScraperModule,
     ProductsModule, // <--- Ensure this is here
   ],
