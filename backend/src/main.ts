@@ -5,11 +5,9 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   
-  // ALLOW FRONTEND TO TALK TO BACKEND
-  app.enableCors({
-    origin: 'http://localhost:3001', // This matches your frontend URL exactly
-  });
+  // UPDATED: Remove the specific 'origin' to allow Vercel to connect
+  app.enableCors(); 
 
-  await app.listen(3000);
+  await app.listen(process.env.PORT || 3000);
 }
 bootstrap();
